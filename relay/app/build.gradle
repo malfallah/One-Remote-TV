@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The choices made with setup.sh (config/relay.properties, not committed); the defaults below otherwise.
+def setup = new Properties()
+def setupFile = rootProject.file('../config/relay.properties')
+if (setupFile.exists()) setupFile.withInputStream { setup.load(it) }
+def option = { String key, String fallback -> setup.getProperty(key, providers.gradleProperty(key).getOrElse(fallback)).trim() }
+def javaString = { String value -> '"' + value.replace('\\', '\\\\').replace('"', '\\"') + '"' }
+
+android {
+    namespace 'io.github.malfallah.oneremote.relay'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.malfallah.oneremote.relay'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        // The TV's address; empty: the relay looks for it on the local network (and again whenever it moves).
+        buildConfigField 'String', 'TV_HOST', javaString(option('tvHost', ''))
+        // The TV input the streaming stick is plugged into (an id from `adb shell dumpsys tv_input` on the TV).
+        buildConfigField 'String', 'STICK_INPUT', javaString(option('stickInput', ''))
+        // The TV's Live TV app (TCL: com.tcl.tv).
+        buildConfigField 'String', 'LIVE_TV_PACKAGE', javaString(option('liveTvPackage', 'com.tcl.tv'))
+        // Features, each on or off (docs/configuration.md).
+        buildConfigField 'boolean', 'LIVE_TV_BUTTON', option('liveTvButton', 'true')
+        buildConfigField 'boolean', 'POWER_FOLLOW', option('powerFollow', 'true')
+        buildConfigField 'boolean', 'PRAYER_ALERTS', option('prayerAlerts', 'false')
+        buildConfigField 'String', 'PRAYER_ALERT_TIMES', javaString(option('prayerAlertTimes', 'fajr,dhuhr,maghrib'))
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            // Not shrunk: the same APK runs on the TV as the key injector (app_process), and R8 would strip it.
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // ADB client: the Chromecast talks to the TV's adbd over the network, as the PC does.
+    implementation 'dev.mobile:dadb:1.2.10'
+    // The Chromecast's own Wireless debugging (TLS), to reopen port 5555 after a restart.
+    implementation 'com.github.MuntashirAkon:libadb-android:3.1.1'
+    // Its own dependency, used directly for the TLS certificate around the ADB key.
+    implementation 'org.bouncycastle:bcprov-jdk15to18:1.81'
+}

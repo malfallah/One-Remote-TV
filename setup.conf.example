@@ -1,0 +1,81 @@
+# One Remote TV: what to install, and where.
+#
+# Copy this file to setup.conf, change the values, then run ./setup.sh (Git Bash on Windows, Terminal on macOS
+# and Linux). Every feature can be switched off on its own: answer yes or no. docs/configuration.md explains each
+# line. setup.conf stays on your computer: it is not committed.
+
+# ---------------------------------------------------------------------------------------------------------------
+# Your devices. Network debugging must be on (docs/setup.md, step 1). Give them fixed addresses in your router.
+# ---------------------------------------------------------------------------------------------------------------
+
+# The TV's address on your network.
+TV_HOST=192.168.1.50
+
+# The streaming stick's address (Chromecast with Google TV or another Google TV / Android TV box). Leave empty if
+# you have no stick: only the TV features below are then installed.
+STICK_HOST=192.168.1.51
+
+# The TV input the stick is plugged into. Run ./setup.sh --detect to list the TV's inputs and copy the right one.
+# Example on a TCL TV, HDMI 1: com.tcl.tvinput/.passthroughinput.TvPassThroughService/HW1413744128
+STICK_INPUT=
+
+# The TV's own Live TV (tuner) app. TCL: com.tcl.tv.
+LIVE_TV_PACKAGE=com.tcl.tv
+
+# Optional: what the Live TV tile and button open, as the launcher's launch_actions line "package=view:uri".
+# On a TCL TV, the antenna tuner (find yours with ./setup.sh --detect):
+# LIVE_TV_LAUNCH=com.tcl.tv=view:content://android.media.tv/channel?input=com.tcl.tvinput%2F.TDTVInputService%2FHW1413742848
+LIVE_TV_LAUNCH=
+
+# ---------------------------------------------------------------------------------------------------------------
+# Features. yes or no.
+# ---------------------------------------------------------------------------------------------------------------
+
+# The TV's Home screen: a big clock, greeting and the weather above a single Live TV tile; the other apps below.
+TV_HOME=yes
+
+# The stick's Home screen: the same launcher with your apps in the dock, today's weather and a TV-link status pill.
+STICK_HOME=yes
+
+# One remote: the stick's remote controls the TV too (arrows, OK, Back, volume, mute, Input), Home always brings
+# you back to the stick, the Netflix button opens Live TV, and a Live TV tile on the stick. Needs a stick.
+ONE_REMOTE=yes
+
+# Favourite channels as a folder on the stick (read from the TV's own favourites; TCL only). Needs ONE_REMOTE.
+CHANNELS_FOLDER=yes
+
+# The stick goes to sleep when the TV is switched off, and wakes when it comes back. Needs ONE_REMOTE.
+POWER_FOLLOW=yes
+
+# The stick remote's Netflix button opens Live TV on the TV instead. Needs ONE_REMOTE.
+NETFLIX_OPENS_LIVE_TV=yes
+
+# The Weather app (a full-screen forecast for the week) and the weather on both Home screens.
+WEATHER=yes
+# The city it shows until another is picked in the app, with its latitude and longitude.
+WEATHER_CITY="Beirut"
+WEATHER_LAT=33.8938
+WEATHER_LON=35.5018
+
+# Prayer times and the Hijri date on the Home screens. Needs WEATHER (the same app provides them).
+PRAYER_TIMES=no
+# Where they come from: almanar (read daily from almanar.com.lb/salat: Beirut, Lebanon) or calculated (on the
+# device, offline, for WEATHER_CITY's latitude and longitude, anywhere in the world).
+PRAYER_SOURCE=almanar
+# For calculated: jafari (Shia), tehran, mwl (Muslim World League), isna, egypt, makkah or karachi.
+PRAYER_METHOD=jafari
+# For calculated: days to add to the Hijri date for your local moon sighting (-2 to 2).
+HIJRI_OFFSET=0
+
+# Prayer alerts: ten minutes before (a chime) and at the time (the adhan), on whatever is on screen. Needs
+# PRAYER_TIMES and ONE_REMOTE. Which prayers, from fajr, dhuhr, asr, maghrib, isha:
+PRAYER_ALERTS=no
+PRAYER_ALERT_TIMES=fajr,dhuhr,maghrib
+# The adhan to play at the time: the path to your own mp3 or ogg file, in quotes, with forward slashes on Windows
+# (ADHAN_FILE="C:/Users/you/Music/adhan.mp3"). None is included with this project; without one, the chime plays.
+ADHAN_FILE=
+
+# The desert scene that follows the real sun through the day and night, on both Home screens. Pushed with
+# Clean Your TV's theme tool: give the folder of your cleanyourtv clone.
+DESERT_THEME=no
+CLEANYOURTV_DIR=

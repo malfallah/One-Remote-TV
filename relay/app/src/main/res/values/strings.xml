@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Remote Relay</string>
+    <string name="service_description">While the TV shows Live TV, its Home or a TV app, the Chromecast remote\'s arrows, OK, Back and Home control the TV.</string>
+    <string name="live_tv">Live TV</string>
+    <string name="live_tv_unreachable">The TV is not reachable right now. Is it on?</string>
+</resources>

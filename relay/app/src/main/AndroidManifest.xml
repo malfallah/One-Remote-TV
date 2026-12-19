@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ADB to the TV over the local network. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Keeps the Chromecast awake while the TV is on and showing something else (RelayService.holdAwake). -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Switching channels and test alerts through StatusProvider: apps signed with the same key only. -->
+    <permission
+        android:name="io.github.malfallah.oneremote.relay.permission.CONTROL"
+        android:protectionLevel="signature" />
+    <!-- The Weather app's prayer times (PrayerAlerts). -->
+    <queries>
+        <provider android:authorities="io.github.sumyabazar1.weather.prayer" />
+    </queries>
+    <!-- Granted once over ADB (pm grant): switches Wireless debugging back on after a restart (WirelessAdb). -->
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name">
+
+        <!-- The Live TV tile: switches the TV to its tuner through RelayService. -->
+        <activity
+            android:name=".LiveTvActivity"
+            android:exported="true"
+            android:label="@string/live_tv"
+            android:banner="@drawable/live_tv_banner"
+            android:icon="@drawable/live_tv_icon"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true"
+            android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Health, favourite channels and channel switching, for the Home screen and the Channels folder. -->
+        <provider
+            android:name=".StatusProvider"
+            android:authorities="io.github.malfallah.oneremote.relay.status"
+            android:exported="true" />
+
+        <service
+            android:name=".RelayService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/relay_service" />
+        </service>
+    </application>
+</manifest>

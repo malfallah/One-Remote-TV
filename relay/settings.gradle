@@ -1,0 +1,20 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // libadb-android (Wireless debugging's TLS ADB) is published there only.
+        maven { url 'https://jitpack.io' }
+    }
+}
+rootProject.name = "one-remote-tv-relay"
+include ':app'
+// The Channels folder: its own small app, so it gets its own dock tile next to Live TV.
+include ':channels'

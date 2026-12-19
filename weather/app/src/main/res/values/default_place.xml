@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The city used until one is picked in the app (NowProvider.seedDefaultPlace). Empty name: the app asks first.
+     setup.sh sets it from setup.conf (WEATHER_CITY, WEATHER_LAT, WEATHER_LON) in src/release/res/values. -->
+<resources>
+    <string name="default_place_name" translatable="false"></string>
+    <string name="default_place_lat" translatable="false">0</string>
+    <string name="default_place_lon" translatable="false">0</string>
+</resources>

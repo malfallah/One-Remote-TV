@@ -1,0 +1,16 @@
+# Your own choices and generated files: never committed.
+setup.conf
+config/
+out/
+launcher/app/src/release/
+relay/app/src/release/
+weather/app/src/release/
+
+# Build output
+local.properties
+.gradle/
+build/
+*.apk
+.idea/
+*.iml
+.DS_Store

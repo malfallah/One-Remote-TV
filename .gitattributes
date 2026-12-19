@@ -1,0 +1,10 @@
+# Shell scripts and the Gradle wrapper must keep LF line endings on every system (Git Bash fails on CRLF).
+*.sh                text eol=lf
+gradlew             text eol=lf
+setup.conf.example  text eol=lf
+*.bat               text eol=crlf
+*.jpg               binary
+*.png               binary
+*.ogg               binary
+*.webp              binary
+*.jar               binary

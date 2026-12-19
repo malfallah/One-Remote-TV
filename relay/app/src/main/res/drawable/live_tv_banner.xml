@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 320x180 TV banner: a TV with an antenna on a blue gradient. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path android:pathData="M0,0h320v180h-320z">
+        <aapt:attr xmlns:aapt="http://schemas.android.com/aapt" name="android:fillColor">
+            <gradient
+                android:startX="0" android:startY="0" android:endX="320" android:endY="180"
+                android:type="linear" android:startColor="#FF1E3A8A" android:endColor="#FF0EA5E9" />
+        </aapt:attr>
+    </path>
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="6" android:strokeLineCap="round"
+        android:pathData="M138,40 L160,62 L182,40" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="7"
+        android:pathData="M108,66 h104 a10,10 0 0 1 10,10 v54 a10,10 0 0 1 -10,10 h-104 a10,10 0 0 1 -10,-10 v-54 a10,10 0 0 1 10,-10 z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M148,88 L178,103 L148,118 z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="6" android:strokeLineCap="round"
+        android:pathData="M136,154 h48" />
+</vector>

@@ -1,0 +1,14 @@
+{
+  "background_color": "#05070F",
+  "wallpaper": true,
+  "wallpaper_rotation_minutes": 1,
+  "wallpaper_order": "sequential",
+  "wallpaper_day_cycle": true,
+  "wallpaper_true_color": true,
+  "wallpaper_dim": 14,
+  "dock_glass": true,
+  "app_glow": true,
+  "ambient_glow": false,
+  "focus_overshoot": false,
+  "advanced_effects": true
+}

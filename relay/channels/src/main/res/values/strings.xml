@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Channels</string>
+    <string name="title">Favourite channels</string>
+    <string name="hint">OK to watch · hold OK to rename · Back to close</string>
+    <string name="empty">No favourite channels yet. On the TV remote, mark them as favourites in Live TV\'s channel list, then open this folder again.</string>
+    <string name="unreachable">The TV is not reachable right now. Is it on?</string>
+    <string name="rename">Rename channel %1$s</string>
+    <string name="rename_hint">Leave empty for the TV\'s own name</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="channel">Channel %1$s</string>
+</resources>

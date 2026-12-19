@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Where the prayer times come from (PrayerProvider). setup.sh sets these from setup.conf in src/release/res/values.
+     prayer_source: "almanar" (Al Manar's page, Beirut, Lebanon) or "calculated" (on the device, for the chosen city).
+     prayer_method, for "calculated": jafari, tehran, mwl, isna, egypt, makkah or karachi.
+     hijri_offset, for "calculated": days to add to the Umm al-Qura date for a local moon sighting (-2 to 2). -->
+<resources>
+    <string name="prayer_source" translatable="false">almanar</string>
+    <string name="prayer_method" translatable="false">jafari</string>
+    <string name="hijri_offset" translatable="false">0</string>
+</resources>

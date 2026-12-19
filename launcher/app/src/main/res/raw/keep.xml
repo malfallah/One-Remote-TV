@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Named at run time, which resource shrinking cannot see: every banner_* (app_banners) and the prayer sounds
+     (PrayerCard.adhan, including an athan_full that setup.sh adds from ADHAN_FILE). -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/banner_*,@raw/athan_full,@raw/prepare_chime" />

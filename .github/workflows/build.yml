@@ -1,0 +1,44 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: launcher
+            tasks: testReleaseUnitTest assembleRelease
+          - project: relay
+            tasks: ":app:assembleRelease :channels:assembleRelease"
+          - project: weather
+            tasks: assembleRelease
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build
+        working-directory: ${{ matrix.project }}
+        run: ./gradlew --no-daemon ${{ matrix.tasks }}
+
+  setup-script:
+    name: Check setup.sh
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: shellcheck -S warning setup.sh

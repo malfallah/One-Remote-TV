@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Remote TV</title>
+<meta name="description" content="One remote for your TV and your streaming stick, a calm Home screen, the weather and prayer times. Open source, built on Clean Your TV.">
+<meta property="og:title" content="One Remote TV">
+<meta property="og:description" content="One remote for your TV and your streaming stick, a calm Home screen, the weather and prayer times.">
+<meta property="og:image" content="https://malfallah.github.io/One-Remote-TV/screenshots/stick-home.jpg">
+<style>
+  :root {
+    --night: #0b0a18;
+    --dusk: #1c1830;
+    --sand: #e8a56b;
+    --amber: #f5c26b;
+    --text: #f4f1fb;
+    --muted: #b9b3cc;
+    --glass: rgba(255, 255, 255, 0.06);
+    --edge: rgba(255, 255, 255, 0.12);
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-weight: 300;
+    color: var(--text);
+    background: var(--night);
+    line-height: 1.6;
+  }
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero: a desert night like the Home screen */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 96px 0 72px;
+    background:
+      radial-gradient(ellipse 60% 40% at 78% 92%, rgba(232, 165, 107, 0.35), transparent 70%),
+      radial-gradient(1px 1px at 12% 18%, #fff8, transparent), radial-gradient(1px 1px at 32% 8%, #fff6, transparent),
+      radial-gradient(1px 1px at 52% 22%, #fff5, transparent), radial-gradient(1px 1px at 72% 12%, #fff7, transparent),
+      radial-gradient(1px 1px at 88% 30%, #fff5, transparent), radial-gradient(1px 1px at 22% 38%, #fff4, transparent),
+      linear-gradient(180deg, #0b0a18 0%, #1c1830 55%, #3a2638 100%);
+  }
+  .hero::after {
+    content: "";
+    position: absolute; left: -5%; right: -5%; bottom: -40px; height: 140px;
+    background: #2b1d27;
+    border-radius: 50% 50% 0 0 / 70% 70% 0 0;
+    opacity: 0.85;
+  }
+  .hero .wrap { position: relative; z-index: 1; text-align: center; }
+  .eyebrow { letter-spacing: 0.28em; text-transform: uppercase; font-size: 13px; color: var(--muted); font-weight: 500; }
+  h1 { font-size: clamp(42px, 7vw, 76px); font-weight: 300; margin: 10px 0 8px; letter-spacing: -0.02em; }
+  .lead { font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); max-width: 720px; margin: 0 auto 28px; }
+  .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 500;
+    border: 1px solid var(--edge); background: var(--glass); color: var(--text);
+  }
+  .btn.primary { background: var(--amber); color: #2a1d0a; border-color: var(--amber); }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  .shot {
+    margin: 48px auto 0; max-width: 960px; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--edge); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(28px, 4vw, 38px); font-weight: 400; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 36px; max-width: 720px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card {
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.025));
+    border: 1px solid var(--edge); border-radius: var(--radius); padding: 22px;
+  }
+  .card .icon { font-size: 30px; line-height: 1; }
+  .card h3 { font-size: 19px; font-weight: 500; margin: 12px 0 6px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .tag { display: inline-block; font-size: 12px; color: var(--amber); border: 1px solid rgba(245,194,107,0.4); border-radius: 999px; padding: 1px 9px; margin-top: 10px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+  .gallery figure { margin: 0; }
+  .gallery img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--edge); display: block; }
+  .gallery figcaption { color: var(--muted); font-size: 15px; margin-top: 8px; text-align: center; }
+
+  .steps { counter-reset: step; display: grid; gap: 14px; }
+  .step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--glass); border: 1px solid var(--edge); color: var(--amber); font-weight: 500;
+  }
+  .step h3 { margin: 6px 0 4px; font-weight: 500; font-size: 18px; }
+  .step p { margin: 0; color: var(--muted); }
+  pre {
+    background: #07060f; border: 1px solid var(--edge); border-radius: 14px; padding: 16px 18px;
+    overflow-x: auto; font-size: 14px; color: #e9e4ff; margin: 10px 0 0;
+  }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+
+  .flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; align-items: center; }
+  .flow .arrow { color: var(--amber); font-size: 26px; text-align: center; }
+  .flow ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 15.5px; }
+  @media (max-width: 720px) { .flow { grid-template-columns: 1fr; } .flow .arrow { transform: rotate(90deg); } }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--edge); }
+  th { color: var(--muted); font-weight: 500; }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 14.5px; border-top: 1px solid var(--edge); }
+  footer .wrap { display: flex; gap: 18px; flex-wrap: wrap; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Open source · Android TV · Google TV</div>
+    <h1>One Remote TV</h1>
+    <p class="lead">One remote for your TV and your streaming stick. A calm Home screen with the time, the weather and,
+      if you like, the prayer times. Choose only the parts you want.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/malfallah/One-Remote-TV/blob/main/docs/setup.md">Set it up</a>
+      <a class="btn" href="https://github.com/malfallah/One-Remote-TV">View on GitHub</a>
+    </div>
+    <div class="shot"><img src="screenshots/stick-home.jpg" alt="The streaming stick's Home screen over a desert night: clock, Hijri date, next prayer, the weather and a glass dock"></div>
+  </div>
+</header>
+
+<main>
+  <section id="features">
+    <div class="wrap">
+      <h2>Everything optional</h2>
+      <p class="sub">Answer yes or no for each feature in one file. No stick? You still get the TV's Home screen with the
+        weather and the prayer times.</p>
+      <div class="grid">
+        <div class="card"><div class="icon">🎮</div><h3>One remote</h3><p>The stick's remote drives the TV's screens, Live TV, volume, mute and input. Home always brings you back.</p><span class="tag">needs a stick</span></div>
+        <div class="card"><div class="icon">📺</div><h3>TV Home screen</h3><p>A big clock, greeting and the weather above a single Live TV tile. The rest is one press of Down away.</p></div>
+        <div class="card"><div class="icon">🏠</div><h3>Stick Home screen</h3><p>Your apps in a glass dock, today's weather in the corner and a pill that shows the TV link is healthy.</p><span class="tag">needs a stick</span></div>
+        <div class="card"><div class="icon">📡</div><h3>Channels folder</h3><p>Your TV's favourite channels as a folder on the stick. Name them as you like.</p><span class="tag">TCL TVs</span></div>
+        <div class="card"><div class="icon">🔌</div><h3>Power follow</h3><p>The stick sleeps when the TV goes off, and wakes when it comes back.</p><span class="tag">needs a stick</span></div>
+        <div class="card"><div class="icon">⛅</div><h3>Weather</h3><p>The week as pictures, with the real weather moving over the background: rain, clouds, fog, snow, thunder.</p></div>
+        <div class="card"><div class="icon">🕌</div><h3>Prayer times</h3><p>The Hijri date and the next prayer, with a countdown before and a highlight at the time. From Al Manar, or calculated for any city.</p></div>
+        <div class="card"><div class="icon">🔔</div><h3>Prayer alerts</h3><p>A calm card and chime ten minutes before; your adhan at the time, on whatever you are watching.</p></div>
+        <div class="card"><div class="icon">🌅</div><h3>Day and night</h3><p>A desert scene that follows the real sun over your city, from dawn to the stars.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2>On the screen</h2>
+      <p class="sub">Taken on a TCL 43C645 and a Chromecast with Google TV.</p>
+      <div class="gallery">
+        <figure><img src="screenshots/tv-home.jpg" alt="The TV's Home screen with a big clock, the weather, the next prayer and a single Live TV tile" loading="lazy"><figcaption>The TV's Home</figcaption></figure>
+        <figure><img src="screenshots/weather.jpg" alt="The Weather app with a crescent moon, 14 degrees and six day cards with pictures" loading="lazy"><figcaption>The Weather app</figcaption></figure>
+        <figure><img src="screenshots/prayer-alert.jpg" alt="A prayer alert card at the top of the screen" loading="lazy"><figcaption>A prayer alert</figcaption></figure>
+        <figure><img src="screenshots/channels.jpg" alt="The Channels folder with four favourite channels" loading="lazy"><figcaption>The Channels folder</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">Small Android apps on your own devices. Nothing in the cloud, no accounts.</p>
+      <div class="flow">
+        <div class="card"><h3>Streaming stick</h3><ul><li>Remote Relay reads the remote's buttons</li><li>Sends them to the TV over your network</li><li>Keeps the link fast and checks itself</li></ul></div>
+        <div class="arrow">⇄</div>
+        <div class="card"><h3>TV</h3><ul><li>A tiny helper presses the keys</li><li>Reports what is on screen, every second</li><li>Shows prayer alerts over Live TV</li></ul></div>
+      </div>
+      <p class="sub" style="margin-top:22px">The details, and what each part is allowed to do:
+        <a href="https://github.com/malfallah/One-Remote-TV/blob/main/docs/how-it-works.md">how it works</a>.</p>
+    </div>
+  </section>
+
+  <section id="setup">
+    <div class="wrap">
+      <h2>Set it up</h2>
+      <p class="sub">About 30 minutes, with a computer on the same network.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Start with Clean Your TV</h3><p>It cleans up the TV safely and installs the launcher this project extends: <a href="https://github.com/Gathin23/cleanyourtv">Gathin23/cleanyourtv</a>.</p></div></div>
+        <div class="step"><div><h3>Turn on network debugging</h3><p>On the TV and the stick, and give both fixed addresses in your router.</p></div></div>
+        <div class="step"><div><h3>Choose and install</h3><p>Pick your features in <code>setup.conf</code>, then let the script build and install them.</p>
+<pre><code>git clone https://github.com/malfallah/One-Remote-TV.git
+cd One-Remote-TV
+./setup.sh            # creates setup.conf
+./setup.sh --detect   # finds the stick's TV input
+./setup.sh            # builds and installs</code></pre></div></div>
+        <div class="step"><div><h3>Accept two prompts</h3><p>"Allow debugging?" once on the TV and once on the stick, with "Always allow". Done.</p></div></div>
+      </div>
+      <p class="sub" style="margin-top:22px">Step by step, with every prompt:
+        <a href="https://github.com/malfallah/One-Remote-TV/blob/main/docs/setup.md">the setup guide</a>.</p>
+    </div>
+  </section>
+
+  <section id="tested">
+    <div class="wrap">
+      <h2>Tested on</h2>
+      <table>
+        <tr><th>Device</th><th>Version</th><th>Notes</th></tr>
+        <tr><td>TCL 43C645</td><td>Android TV 11</td><td>Everything</td></tr>
+        <tr><td>Chromecast with Google TV 4K</td><td>Google TV 14</td><td>Everything</td></tr>
+        <tr><td>Other Android TV / Google TV</td><td>Android 8+</td><td>Home screens and weather; the remote relay needs small changes</td></tr>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>One Remote TV · MIT licence · built on <a href="https://github.com/Gathin23/cleanyourtv">Clean Your TV</a></div>
+    <div><a href="https://github.com/malfallah/One-Remote-TV">GitHub</a> · <a href="https://github.com/malfallah/One-Remote-TV/blob/main/NOTICE.md">Credits</a> · <a href="https://github.com/malfallah/One-Remote-TV/issues">Report a problem</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

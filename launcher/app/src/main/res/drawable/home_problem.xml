@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Local: HomeStatus's check card, dark glass with a red edge. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#D9141020" />
+    <corners android:radius="18dp" />
+    <stroke android:width="1.5dp" android:color="#FFF09595" />
+</shape>
