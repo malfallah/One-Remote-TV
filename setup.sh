@@ -23,6 +23,12 @@ case "${1:-}" in
   *) echo "Unknown option: $1 (try --help)" >&2; exit 2 ;;
 esac
 
+
+
+
+
+
+
 if [ ! -f setup.conf ]; then
   cp setup.conf.example setup.conf
   echo "Created setup.conf from setup.conf.example. Fill in your TV's address and the features you want, then run"
